@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moeve Analítica - Centro de Gestión de Resoluciones</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <a href="index.html">
+                <img src="img/logo.png" alt="SOC" class="logo-img">
+                </a>
+            </div>
+            <div class="header-center">
+                <h1 style="color: var(--text-color); font-size: 18px; font-weight: 700; margin: 0;">📉 Dashboard de Rendimiento del Turno</h1>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="admin-btn" title="Volver al Centro de Resoluciones">⬅️ Volver</a>
+                <button id="theme-toggle" class="theme-pill icon-btn" onclick="toggleTheme()" title="Cambiar modo">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content analytics-container">
+        
+        <section class="kpi-row">
+            <div class="kpi-card highlight-card" id="kpi-total-turno">
+                <span class="kpi-title">🔥 Total Resoluciones (Turno)</span>
+                <span class="kpi-value counter-animate" data-target="0">0</span>
+            </div>
+            <div class="kpi-card" id="kpi-estrella">
+                <span class="kpi-title">⭐ Resolución Estrella (MVP)</span>
+                <span class="kpi-value text-primary kpi-text-small">-</span>
+            </div>
+            <div class="kpi-card" id="kpi-top-abierto">
+                <span class="kpi-title">#1 Categoría (C. Abierto)</span>
+                <span class="kpi-value text-success kpi-text-small">-</span>
+            </div>
+            <div class="kpi-card" id="kpi-top-cerrado">
+                <span class="kpi-title">#1 Categoría (C. Cerrado)</span>
+                <span class="kpi-value text-danger kpi-text-small">-</span>
+            </div>
+        </section>
+
+        <div class="analytics-grid-top">
+            <div class="chart-card large-card">
+                <h3>📈 Ritmo de Trabajo por Hora</h3>
+                <div class="canvas-container">
+                    <canvas id="chartHours"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <h3>🎯 Distribución Global (Radar)</h3>
+                <div class="canvas-container-polar">
+                    <canvas id="chartPolar"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="analytics-grid-bottom charts-row small-cards" style="margin-top: 20px;">
+            <div class="chart-card">
+                <h3>C. Abierto - Top 3 Categorías</h3>
+                <div class="canvas-container-pie">
+                    <canvas id="pieAbierto"></canvas>
+                </div>
+                <div id="pieAbiertoLegend" class="pie-legend"></div>
+            </div>
+            <div class="chart-card">
+                <h3>C. Cerrado - Top 3 Categorías</h3>
+                <div class="canvas-container-pie">
+                    <canvas id="pieCerrado"></canvas>
+                </div>
+                <div id="pieCerradoLegend" class="pie-legend"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="moeve-footer">
+        <p>Moeve - Centro de Gestión de Resoluciones - Desarrollado con ❤️ por JMY</p>
+    </footer>
+
+    <div id="toast">¡Información cargada!</div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/analytics.js"></script>
+</body>
+</html>

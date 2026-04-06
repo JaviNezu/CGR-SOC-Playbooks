@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - SOC Resoluciones</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* HELP SECTION STYLES */
+        .help-section {
+            background-color: var(--container-bg);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+        .help-section h2 {
+            color: var(--moeve-blue-electric);
+            margin-top: 0;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .help-section p, .help-section li {
+            line-height: 1.7;
+            font-size: 15px;
+            color: var(--text-body);
+        }
+        .help-section ul, .help-section ol {
+            margin-bottom: 20px;
+        }
+        .highlight-box {
+            background-color: rgba(0, 86, 210, 0.05);
+            border-left: 4px solid var(--moeve-blue-electric);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .warning-box {
+            background-color: rgba(239, 68, 68, 0.05);
+            border-left: 4px solid var(--danger);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 20px 0;
+        }
+        .keyboard-key {
+            background-color: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-weight: bold;
+            color: var(--moeve-blue-electric);
+            box-shadow: 0 2px 0 var(--border-color);
+        }
+        
+        /* TABLE STYLES FOR VARIABLES */
+        .variables-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        .variables-table th, .variables-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-body);
+        }
+        .variables-table th {
+            background-color: var(--btn-bg);
+            font-weight: 700;
+            color: var(--moeve-blue-dark);
+        }
+        .tag-badge {
+            background-color: var(--moeve-blue-electric);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* SANDBOX STYLES */
+        .sandbox-area {
+            background-color: var(--bg-color);
+            border: 2px dashed #94a3b8;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 20px;
+            position: relative;
+        }
+        .sandbox-title {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background-color: var(--bg-color);
+            padding: 0 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #64748b;
+        }
+        .btn-volver {
+            text-decoration: none;
+            background-color: var(--moeve-blue-electric);
+            color: white;
+            border-color: var(--moeve-blue-electric);
+        }
+        .btn-volver:hover {
+            background-color: var(--moeve-blue-dark);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="header-left">
+                <img src="img/logo.png" alt="SOC" class="logo-img">
+                <span class="portal-text">Centro de Ayuda y Playbooks SOC</span>
+            </div>
+            <div class="header-right">
+                <a href="index.html" class="admin-btn btn-volver">◀️ Volver a la aplicación</a>
+                <button id="theme-toggle" class="theme-pill icon-btn" onclick="toggleTheme()" title="Cambiar modo">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        
+        <div class="help-section">
+            <h2>🎯 1. ¿Qué es esto y cómo se usa?</h2>
+            <p>Esta herramienta es tu <strong>portapapeles inteligente corporativo</strong> para la gestión de incidentes. Sirve para estandarizar y agilizar la redacción de resoluciones, escalados y comprobaciones de ciberseguridad sin tener que escribirlas a mano una y otra vez en el ticketing system.</p>
+            <div class="highlight-box">
+                <strong>La regla de oro:</strong> Un clic sobre cualquier botón estándar copia instantáneamente su texto interno (siempre formateado en MAYÚSCULAS) a tu portapapeles. Luego, solo tienes que ir a Jira/ServiceNow y pulsar <strong>Pegar</strong> (o <span class="keyboard-key">Ctrl</span> + <span class="keyboard-key">V</span>).
+            </div>
+            <p><strong>Vista Previa Rápida:</strong> Los botones te muestran la primera línea de texto. Si dejas el ratón quieto un segundo sobre cualquier botón, aparecerá una burbuja flotante con el playbook completo.</p>
+            <p>Sabrás que se ha copiado correctamente porque el botón se iluminará con una animación verde y aparecerá un mensaje de aviso en la esquina inferior derecha.</p>
+        </div>
+
+        <div class="help-section">
+            <h2>🧩 2. Variables Inteligentes en tiempo real</h2>
+            <p>Algunas resoluciones necesitan datos específicos (IPs, hostnames, horas...). Cuando pulses un botón que requiera completar información, <strong>se abrirá un cuadro de diálogo inteligente</strong>.</p>
+            <p>En este cuadro verás una <strong>Vista Previa en tiempo real</strong>: según vayas escribiendo en los campos, verás cómo se rellena la frase final en color verde antes de copiarla.</p>
+            
+            <h3>Normas de Seguridad y Validación</h3>
+            <p>El sistema cuenta con un escudo de validación para evitar errores humanos en la documentación del SOC:</p>
+            <ul>
+                <li><strong>Anti-Errores lógicos:</strong> No podrás introducir un día mayor a 31, ni una hora que no exista.</li>
+                <li><strong>Filtros de Formato:</strong> Las horas completas exigen el formato <code>HH:MM</code>. Si introduces letras donde van números, el sistema te bloqueará.</li>
+                <li><strong>Anti-Código:</strong> El sistema limpia automáticamente caracteres extraños y fragmentos de código de programación por seguridad.</li>
+            </ul>
+
+            <h3>Nomenclatura Oficial al crear botones</h3>
+            <p>Si editas o creas un botón nuevo, usa estas etiquetas (respetando mayúsculas/minúsculas) en el texto para que el sistema genere las preguntas automáticamente:</p>
+            
+            <table class="variables-table">
+                <thead>
+                    <tr>
+                        <th>Etiqueta</th>
+                        <th>Qué pide al analista</th>
+                        <th>Validación Automática</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="tag-badge">hh:mm</span></td>
+                        <td>Horas y Minutos (juntos)</td>
+                        <td>Formato estricto reloj (ej. 09:30 o 23:59). Máx 5 caracteres.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-badge">DD</span></td>
+                        <td>Día del mes</td>
+                        <td>Solo números del 1 al 31.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-badge">MM</span></td>
+                        <td>Mes del año</td>
+                        <td>Solo números del 1 al 12.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-badge">YYYY</span></td>
+                        <td>Año completo</td>
+                        <td>Solo números (ej. 2024, 2026).</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-badge">hh</span></td>
+                        <td>Horas sueltas</td>
+                        <td>Solo números del 0 al 23.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-badge">mm</span> / <span class="tag-badge">ss</span></td>
+                        <td>Minutos o Segundos</td>
+                        <td>Solo números del 0 al 59.</td>
+                    </tr>
+                    <tr>
+                        <td><span class="tag-badge">{{Cualquier texto}}</span></td>
+                        <td>Etiqueta personalizada</td>
+                        <td>Muestra exactamente lo que pongas entre las llaves. (Ej: <code>{{Hostname}}</code>, <code>{{IP Atacante}}</code>).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="help-section">
+            <h2>ℹ️ 3. Notas Informativas</h2>
+            <p>No todos los botones sirven para copiar texto. Si ves un botón que empieza por el icono <strong>ℹ️</strong>, significa que es una <strong>Nota Informativa</strong>.</p>
+            <ul>
+                <li>Al pulsarlo, no modificará tu portapapeles.</li>
+                <li>Abrirá un panel de lectura limpio en el centro de la pantalla.</li>
+                <li>Es ideal para consultar matrices de escalado (SLA), guías de triaje rápido, playbooks o contactos de guardia.</li>
+            </ul>
+        </div>
+
+        <div class="help-section">
+            <h2>🔍 4. Búsqueda Ultrarrápida</h2>
+            <p>No pierdas el tiempo abriendo y cerrando grupos durante un incidente crítico. Usa el buscador inteligente:</p>
+            <ul>
+                <li><strong>El Atajo Pro:</strong> Pulsa la tecla <span class="keyboard-key">/</span> (barra inclinada) y el cursor irá directamente al cuadro de búsqueda sin tocar el ratón.</li>
+                <li><strong>Filtrado en vivo:</strong> Empieza a escribir. La pantalla ocultará al instante todo lo que no coincida (abriendo y cerrando los grupos solos).</li>
+                <li><strong>Botón Colapsar:</strong> Si tienes muchos grupos abiertos, pulsa <strong>🔼 Colapsar</strong> en la cabecera para cerrarlos todos de golpe.</li>
+            </ul>
+        </div>
+
+        <div class="help-section">
+            <h2>🛠️ 5. Personalización (Modo Edición)</h2>
+            <p>Activa el modo edición pulsando <strong>🛠️ Editar</strong> en la barra superior para organizar tu entorno. Los botones mostrarán controles minimalistas:</p>
+            <ul>
+                <li><strong>⭐ (Favoritos):</strong> Envía copias exactas de tus botones más usados al grupo "⭐ Favoritos" situado en la cima. Púlsalo de nuevo para quitarlo.</li>
+                <li>◀️ <strong>y</strong> ▶️ <strong>(Mover):</strong> Cambia el orden interno de los botones dentro de su sub-categoría.</li>
+                <li>✏️ <strong>(Editar):</strong> Modifica la ubicación, el título o el texto del botón, y permite convertir un botón normal en una Nota Informativa.</li>
+                <li>🗑️ <strong>(Borrar):</strong> Elimina permanentemente la resolución.</li>
+                <li>✏️ <strong>(Renombrar Grupo):</strong> Junto al título de los bloques principales (ej. "Endpoint & EDR"), aparecerá un lápiz para cambiar el nombre de todo el grupo.</li>
+            </ul>
+            <div class="warning-box">
+                <strong>⚠️ Zona de Peligro:</strong> Al final de la página, en el Modo Edición, encontrarás un botón rojo gigante. Úsalo <strong>SOLO</strong> si deseas borrar todos tus cambios locales, configuraciones y gráficas para restaurar la base de datos a su estado original de fábrica.
+            </div>
+        </div>
+
+        <div class="help-section">
+            <h2>➕ 6. Crear resoluciones nuevas</h2>
+            <ol>
+                <li>Haz clic en el botón <strong>➕ Crear</strong>.</li>
+                <li>Selecciona la ruta de 3 niveles: <strong>Grupo Principal</strong> > <strong>Categoría</strong> > <strong>Sub-grupo</strong>. Si quieres crear uno nuevo en cualquier nivel, elige la opción <em>"➕ Crear nuevo..."</em> al final de su desplegable.</li>
+                <li>Si es solo para lectura, marca la casilla <em>"ℹ️ Es una nota informativa"</em>.</li>
+                <li>Escribe un <strong>Título</strong> y el <strong>Texto</strong> (recuerda usar las variables como <code>{{IP Destino}}</code> o <code>hh:mm</code> si necesitas que pregunte datos).</li>
+                <li>Haz clic en <strong>Guardar Registro</strong>.</li>
+            </ol>
+        </div>
+
+        <div class="help-section">
+            <h2>✨ 7. La "Apisonadora" de Formato</h2>
+            <p>El sistema tiene un corrector ortográfico de fondo que garantiza que todo quede perfecto y corporativo:</p>
+            <ul>
+                <li><strong>Títulos siempre ordenados:</strong> Forzará la primera letra de cada palabra en mayúscula (formato Título).</li>
+                <li><strong>Acrónimos VIP protegidos:</strong> Palabras clave (<em>EDR, SIEM, IOC, MFA, VPN, FW, CISO, SOC</em>) se detectan y se fuerzan a MAYÚSCULAS PURAS siempre.</li>
+                <li><strong>Texto para pegar impecable:</strong> Todo el texto que copias se convierte automáticamente al 100% en MAYÚSCULAS al ir a tu portapapeles.</li>
+            </ul>
+        </div>
+        
+        <div class="help-section">
+            <h2>📊 8. Analítica y Gráficas de Turno</h2>
+            <p>En la cabecera tienes un nuevo botón con el icono <strong>📊</strong>. Este es tu panel de control de actividad personal.</p>
+            <ul>
+                <li><strong>Registro Automático:</strong> Cada vez que copias una resolución con éxito, el sistema lo anota silenciosamente.</li>
+                <li><strong>Control de Turnos:</strong> Las gráficas leen la hora de tu PC y te muestran únicamente la actividad de tu turno actual (Mañana, Tarde o Noche) automáticamente.</li>
+                <li><strong>Top Categorías:</strong> Podrás ver si hoy el volumen de trabajo ha estado en Endpoint o Email Security, y qué categorías de resoluciones han sido las más usadas.</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>Privacidad Garantizada:</strong> Estos datos NO se envían a ningún servidor de la empresa ni a internet. Se guardan en la memoria local de tu ordenador única y exclusivamente para tu propio control.
+            </div>
+        </div>
+
+        <div class="help-section">
+            <h2>💾 9. Copias de Seguridad</h2>
+            <div class="highlight-box" style="border-left-color: #f59e0b; background-color: rgba(245, 158, 11, 0.05);">
+                <strong>Atención:</strong> Las modificaciones que haces <strong>se guardan en la memoria de tu navegador local</strong>. Si borras el historial profundo del navegador (cookies/datos de sitio), se perderán tus botones.
+            </div>
+            <ul>
+                <li>💾 <strong>(Exportar):</strong> Descarga un archivo <code>soc_resoluciones_v4.json</code> en tu PC con toda tu configuración. Es tu salvavidas. Hazlo de forma periódica.</li>
+                <li>📂 <strong>(Importar):</strong> Carga un archivo <code>.json</code> previo para restaurar tu configuración o cargar la de un compañero.</li>
+            </ul>
+        </div>
+
+        <div class="help-section" id="sandbox">
+            <h2>🧪 10. Zona de Pruebas (El Sandbox)</h2>
+            <p>Los botones de abajo son simulaciones. Úsalos para practicar cómo se ve la información, cómo funciona el <em>tooltip</em> al dejar el ratón encima, y cómo se edita sin miedo a romper nada en la base de datos real.</p>
+            
+            <button class="admin-btn" id="btn-fake-edit" onclick="toggleFakeEdit()" style="margin-bottom: 20px;">🛠️ Probar el Modo Edición</button>
+
+            <div class="sandbox-area" id="sandbox-container">
+                <span class="sandbox-title">Entorno Seguro - Prueba aquí</span>
+                
+                <div class="botones-grid">
+                    
+                    <div class="btn-wrapper" id="fake-btn-1">
+                        <button class="accion-btn" onclick="fakeCopy(this, 'SE PROCEDE AL AISLAMIENTO PREVENTIVO DEL HOST TRAS DETECCIÓN EN EDR.')" onmouseenter="showFakeTooltip(event, 'SE PROCEDE AL AISLAMIENTO PREVENTIVO DEL HOST TRAS DETECCIÓN EN EDR.')" onmouseleave="hideFakeTooltip()" onmousemove="moveFakeTooltip(event)">
+                            <span class="btn-texto-titulo">Aislamiento Preventivo</span>
+                            <span class="btn-texto-preview">SE PROCEDE AL AISLAMIENTO PREVENTIVO DEL HOST TRAS DETECCIÓN EN EDR.</span>
+                        </button>
+                        <div class="edicion-controles">
+                            <button class="control-btn btn-fav-item" onclick="fakeAction('Añadir a Favoritos ⭐')" title="Favorito">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </button>
+                            <button class="control-btn btn-mover-item" onclick="fakeAction('Mover hacia atrás ◀️')" title="Mover">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+                            <button class="control-btn btn-mover-item" onclick="fakeAction('Mover hacia delante ▶️')" title="Mover">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+                            <button class="control-btn btn-editar-item" onclick="fakeAction('Editar ✏️ (Aquí se abriría el formulario)')" title="Editar">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            </button>
+                            <button class="control-btn btn-borrar-item" onclick="fakeDelete('fake-btn-1')" title="Borrar">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="btn-wrapper" id="fake-btn-2">
+                        <button class="accion-btn" onclick="fakeCopy(this, 'BLOQUEO DE IP APLICADO EN FIREWALL PERIMETRAL.')" onmouseenter="showFakeTooltip(event, 'BLOQUEO DE IP APLICADO EN FIREWALL PERIMETRAL.')" onmouseleave="hideFakeTooltip()" onmousemove="moveFakeTooltip(event)">
+                            <span class="btn-texto-titulo">Bloqueo IP en FW</span>
+                            <span class="btn-texto-preview">BLOQUEO DE IP APLICADO EN FIREWALL PERIMETRAL.</span>
+                        </button>
+                        <div class="edicion-controles">
+                            <button class="control-btn btn-fav-item" onclick="fakeAction('Añadir a Favoritos ⭐')" title="Favorito">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            </button>
+                            <button class="control-btn btn-mover-item" onclick="fakeAction('Mover hacia atrás ◀️')" title="Mover">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                            </button>
+                            <button class="control-btn btn-mover-item" onclick="fakeAction('Mover hacia delante ▶️')" title="Mover">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            </button>
+                            <button class="control-btn btn-editar-item" onclick="fakeAction('Editar ✏️ (Aquí se abriría el formulario)')" title="Editar">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                            </button>
+                            <button class="control-btn btn-borrar-item" onclick="fakeDelete('fake-btn-2')" title="Borrar">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="moeve-footer">
+        <p>SOC Operations - Centro de Gestión de Incidentes - Desarrollado con ❤️ por JMY</p>
+    </footer>
+
+    <div id="toast">¡Acción simulada con éxito!</div>
+    
+    <div id="custom-tooltip" class="custom-tooltip"></div>
+
+    <script>
+        // Theme Management
+        const themeToggle = document.getElementById('theme-toggle');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.textContent = '☀️';
+        }
+        function toggleTheme() {
+            if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            }
+        }
+
+        // Harmless Sandbox Logic
+        let fakeEditMode = false;
+        
+        function toggleFakeEdit() {
+            fakeEditMode = !fakeEditMode;
+            const container = document.getElementById('sandbox-container');
+            const btn = document.getElementById('btn-fake-edit');
+            
+            if (fakeEditMode) {
+                container.classList.add('modo-edicion-activo');
+                btn.classList.add('activo');
+                btn.innerHTML = '🔓 <span class="hide-mobile">Cerrar Edición de Prueba</span>';
+                hideFakeTooltip(); // Hide tooltip if entering edit mode
+            } else {
+                container.classList.remove('modo-edicion-activo');
+                btn.classList.remove('activo');
+                btn.innerHTML = '🛠️ <span class="hide-mobile">Probar el Modo Edición</span>';
+            }
+        }
+
+        function fakeCopy(botonElement, texto) {
+            if (fakeEditMode) return;
+            hideFakeTooltip(); // Hide tooltip when clicking
+            
+            navigator.clipboard.writeText(texto).then(() => {
+                botonElement.classList.add('copiado');
+                setTimeout(() => botonElement.classList.remove('copiado'), 800);
+                mostrarToast('¡Copiado (Simulado)! Prueba a pegarlo en el bloc de notas.');
+            });
+        }
+
+        function fakeAction(accion) {
+            event.stopPropagation();
+            mostrarToast(`Has hecho clic en [${accion}]. En la app real, esto ejecutaría la acción.`);
+        }
+
+        function fakeDelete(idElemento) {
+            event.stopPropagation();
+            if(confirm("¿Estás seguro de que quieres borrar el botón de prueba?")) {
+                const elemento = document.getElementById(idElemento);
+                if(elemento) elemento.remove();
+                mostrarToast('🗑️ Resolución de prueba eliminada');
+            }
+        }
+
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            toast.textContent = mensaje;
+            toast.classList.add('toast-visible');
+            setTimeout(() => toast.classList.remove('toast-visible'), 3500); 
+        }
+
+        // Tooltip Fake Logic for Sandbox
+        const tooltipEl = document.getElementById('custom-tooltip');
+
+        function showFakeTooltip(e, text) {
+            if (fakeEditMode) return; 
+            tooltipEl.textContent = text;
+            tooltipEl.classList.add('visible');
+            moveFakeTooltip(e);
+        }
+
+        function hideFakeTooltip() {
+            tooltipEl.classList.remove('visible');
+        }
+
+        function moveFakeTooltip(e) {
+            if(!tooltipEl.classList.contains('visible')) return;
+            
+            let x = e.clientX + 15; 
+            let y = e.clientY + 15;
+            
+            const rect = tooltipEl.getBoundingClientRect();
+            if (x + rect.width > window.innerWidth) x = e.clientX - rect.width - 15;
+            if (y + rect.height > window.innerHeight) y = e.clientY - rect.height - 15;
+            
+            tooltipEl.style.left = `${x}px`;
+            tooltipEl.style.top = `${y}px`;
+        }
+    </script>
+</body>
+</html>

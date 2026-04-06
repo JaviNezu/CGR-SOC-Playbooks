@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGR - Centro de Gestión de Resoluciones</title>
+    <link rel="icon" type="image/x-icon" href="img/favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            
+            <div class="header-left">
+                <img src="img/logo.png" alt="SOC" class="logo-img">
+            </div>
+
+            <div class="header-center">
+                <input type="text" id="buscador" placeholder="Buscar texto o resolución... (Pulsa '/')" onkeyup="filtrarContenido()">
+            </div>
+
+            <div class="header-right">
+                <button class="admin-btn" onclick="toggleTodosLosGrupos()" id="btn-toggle-all" title="Desplegar/Colapsar todo">🔽 <span class="hide-mobile">Desplegar</span></button>
+                <button class="admin-btn" onclick="toggleModoEdicion()" id="btn-edicion" title="Activar/Desactivar edición">🛠️ <span class="hide-mobile">Editar</span></button>
+                <button class="add-btn-header" onclick="abrirModalCrear()">➕ <span class="hide-mobile">Crear</span></button>
+                
+                <button class="admin-btn icon-btn" onclick="exportarDatos()" title="Exportar copia de seguridad">💾</button>
+                <label for="import-file" class="admin-btn icon-btn" style="cursor: pointer; margin:0;" title="Importar datos">📂</label>
+                <input type="file" id="import-file" style="display: none;" accept=".json" onchange="importarDatos(event)">
+                <button id="theme-toggle" class="theme-pill icon-btn" onclick="toggleTheme()" title="Cambiar modo">🌙</button>
+                <a href="analytics.html" class="admin-btn icon-btn" title="Ver Informes y Gráficas de Actividad" style="text-decoration: none;">📊</a>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div id="contenedor-grupos" class="grupos-container"></div>
+    </main>
+
+    <footer class="moeve-footer">
+        <p>CGR - Centro de Gestión de Resoluciones - Desarrollado con ❤️ por JMY | <a href="ayuda.html" style="color: var(--moeve-blue-electric); font-weight: 600; text-decoration: none; margin-left: 10px;">❓ Ayuda y Documentación</a></p>
+    </footer>
+
+    <div id="modal-form" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-titulo">Añadir Resolución</h2>
+                <button class="close-modal" onclick="cerrarModal()">&times;</button>
+            </div>
+            <form id="form-resolucion" onsubmit="guardarResolucion(event)">
+                <input type="hidden" id="edit-meta">
+                <input type="hidden" id="edit-grupo">
+                <input type="hidden" id="edit-sub">
+                <input type="hidden" id="edit-index">
+
+                <div class="form-group" style="flex-direction: row; align-items: center; justify-content: flex-start; background: rgba(0, 86, 210, 0.05); padding: 10px; border-radius: 8px; border: 1px dashed var(--moeve-blue-electric);">
+                    <input type="checkbox" id="input-es-info" style="width: 18px; height: 18px; margin: 0; cursor: pointer;">
+                    <label for="input-es-info" style="margin: 0; cursor: pointer; color: var(--moeve-blue-electric);">ℹ️ Es una nota informativa (Abrir para leer, no copiar)</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="select-meta">Grupo Principal</label>
+                    <select id="select-meta" required onchange="updateDropdowns('meta')"></select>
+                    <input type="text" id="input-meta-new" placeholder="Nombre del nuevo grupo principal..." style="display: none; margin-top: 8px;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="select-grupo">Categoría (Grupo)</label>
+                    <select id="select-grupo" required onchange="updateDropdowns('grupo')"></select>
+                    <input type="text" id="input-grupo-new" placeholder="Escribe el nombre de la nueva categoría..." style="display: none; margin-top: 8px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="select-sub">Sub-categoría (Sub-grupo)</label>
+                    <select id="select-sub" required onchange="updateDropdowns('sub')"></select>
+                    <input type="text" id="input-sub-new" placeholder="Escribe el nombre del nuevo sub-grupo..." style="display: none; margin-top: 8px;">
+                </div>
+
+                <div class="form-group">
+                    <label for="input-tit">Título del Botón</label>
+                    <input type="text" id="input-tit" required placeholder="Ej: Falsa alarma CCTV">
+                </div>
+                <div class="form-group">
+                    <label for="input-texto">Texto a copiar (Usa <strong>{{Dato}}</strong> para pedir información al usuario)</label>
+                    <textarea id="input-texto" rows="5" required placeholder="Ej: SE SOLICITA VS A PETICIÓN DE {{Nombre del responsable}} PARA LAS {{Hora de inicio}}"></textarea>
+                </div>
+                <button type="submit" class="btn-guardar" id="btn-submit-form">Guardar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-edit-grupo" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Renombrar Grupo Principal</h2>
+                <button class="close-modal" onclick="cerrarModalGrupo()">&times;</button>
+            </div>
+            <form id="form-edit-grupo" onsubmit="guardarEdicionGrupo(event)">
+                <input type="hidden" id="grupo-original">
+                <div class="form-group">
+                    <label for="input-nuevo-nombre-grupo">Nuevo Nombre del Grupo</label>
+                    <input type="text" id="input-nuevo-nombre-grupo" required>
+                </div>
+                <button type="submit" class="btn-guardar">Aplicar Cambio</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-variables" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Rellenar Datos Faltantes</h2>
+                <button class="close-modal" onclick="cerrarModalVariables()">&times;</button>
+            </div>
+            <form id="form-variables" onsubmit="procesarVariables(event)">
+                <div id="preview-resolucion" class="preview-box"></div>
+                <div id="contenedor-variables" style="margin-bottom: 15px;"></div>
+                <button type="submit" class="btn-guardar">Copiar al Portapapeles</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-info" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-info-titulo" style="color: var(--moeve-blue-electric);">Información</h2>
+                <button class="close-modal" onclick="cerrarModalInfo()">&times;</button>
+            </div>
+            <div id="modal-info-texto" style="white-space: pre-wrap; line-height: 1.6; font-size: 15px; color: var(--text-body); background: var(--bg-color); padding: 20px; border-radius: 8px; border: 1px solid var(--border-color); font-family: monospace;"></div>
+        </div>
+    </div>
+
+    <div id="toast">¡Copiado al portapapeles!</div>
+
+    <div id="custom-tooltip" class="custom-tooltip"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
